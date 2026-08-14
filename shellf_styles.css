@@ -1,0 +1,274 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --neon-color: #00FF41;
+    --background-color: #020809;
+    --terminal-background: #030d0f;
+    --dim-neon: rgba(0, 255, 136, 0.45);
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background-color: var(--background-color);
+    color: var(--neon-color);
+
+    font-family: "Courier New", Courier, monospace;
+}
+
+    /* Borde exterior de la terminal */
+
+.terminal {
+    width: min(1000px, 95vw);
+    min-height: 520px;
+
+    display: flex;
+    flex-direction: column;
+
+    border: 2px solid var(--neon-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+    /* Barra superior */
+
+.terminal-navbar {
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+
+    padding: 0 20px;
+
+    border-bottom: 1px solid var(--neon-color);
+}
+
+.nav-button {
+    position: relative;
+
+    padding: 8px 16px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--neon-color);
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+.nav-button::before {
+    content: ">";
+
+    margin-right: 7px;
+
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+.nav-button:hover::before,
+    .nav-button.active::before {
+    opacity: 1;
+}
+
+.nav-button:hover,
+    .nav-button.active {
+    text-shadow: 0 0 8px var(--neon-color);
+}
+
+    /* Contenedor de las tres filas */
+
+.terminal-content {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+
+    padding: 28px 24px;
+}
+
+    /* Paneles TUI */
+
+.tui-panel {
+    position: relative;
+
+    min-height: 115px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 25px 22px 18px;
+
+    border: 1px solid var(--neon-color);
+
+    box-shadow:
+        inset 0 0 8px rgba(0, 255, 255, 0.05),
+        0 0 4px rgba(0, 255, 255, 0.18);
+}
+
+    /* Título interrumpiendo visualmente el borde */
+
+.panel-title {
+    position: absolute;
+    top: -10px;
+    left: 20px;
+
+    padding: 0 10px;
+
+    background-color: var(--terminal-background);
+    color: var(--neon-color);
+
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 6px var(--neon-color);
+}
+
+    /* Dos párrafos distribuidos horizontalmente */
+
+.panel-body {
+    width: 100%;
+
+    
+    /* display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px; */
+}
+
+.panel-body p {
+    flex: 1;
+
+    padding: 10px 14px;
+
+    color: var(--neon-color);
+
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    /* background-color: rgba(0, 255, 255, 0.025); */
+}
+
+.panel-body p::before {
+    /* content: "$ "; */
+    opacity: 0.7; 
+}
+
+    /* Adaptación para pantallas pequeñas */
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px;
+    }
+
+    .terminal-navbar {
+        padding: 0 5px;
+    }
+
+    .nav-button {
+        padding: 8px 5px;
+        font-size: 0.72rem;
+    }
+
+    .terminal-content {
+        grid-template-columns: 1fr;
+        padding: 24px 14px;
+    }
+
+    .terminal-main {
+        gap: 18px;
+    }
+
+    .sidebar-panel {
+        height: auto;
+        min-height: 115px;
+    }
+
+    .payment-grid {
+        grid-template-columns: 1fr auto;
+        column-gap: 15px;
+    }
+}
+
+.payment-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 8px;
+    column-gap: 40px;
+    align-items: center;
+}
+
+.payment-grid .amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.terminal-content {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 18px;
+
+    padding: 28px 24px;
+
+    align-items: stretch;
+}
+
+.terminal-sidebar {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    gap: 18px;
+
+    min-height: 0;
+}
+
+.terminal-main {
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 18px;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.terminal-sidebar > .tui-panel {
+    height: 100%;
+    min-height: 0;
+    align-items: flex-start;
+}
+
+.sidebar-panel {
+    align-items: flex-start;
+    min-height: 180px; /* Ajusta este valor a tu gusto */
+}
+
+.sidebar-panel .panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-panel .panel-body p {
+    padding: 8px 4px;
+}
+
+.terminal-content {
+    align-items: stretch;
+}

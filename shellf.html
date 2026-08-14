@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Terminal TUI</title>
+
+    <link rel="stylesheet" href="shellf_styles.css">
+    </head>
+
+    <body>
+
+    <div class="terminal">
+
+    <div class="terminal-navbar">
+        <button class="nav-button active">Inputs</button>
+        <button class="nav-button">Calcs</button>
+        <button class="nav-button">Graphs</button>
+        <button class="nav-button">Summary</button>
+    </div>
+
+    <div class="terminal-content">
+
+        <!-- Barra lateral -->
+        <div class="terminal-sidebar">
+            <div class="tui-panel">
+                <div class="panel-title">ACTIONS</div>
+                <div class="panel-body">
+                    <p>[ ] Add Manuel's</p>
+                    <p>[ ] Add Gaby's</p>
+                    <p>[ ] Add Extra</p>
+                </div>
+            </div>
+
+            <div class="tui-panel">
+                <div class="panel-title">"<3"</div>
+                <div class="panel-body">
+                    <p></p>
+                    <p></p>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="terminal-main">
+
+            <div class="tui-panel">
+                <div class="panel-title">MONTHLY - JULY (DONE)</div>
+
+                <div class="panel-body payment-grid">
+                    <span>[ ] Manuel</span>
+                    <span class="amount">NT$ 28,000</span>
+
+                    <span>[ ] Gaby</span>
+                    <span class="amount">NT$ 28,000</span>
+                </div>
+            </div>
+
+            <div class="tui-panel">
+                <div class="panel-title">EXTRA - JULY (PENDING)</div>
+
+                <div class="panel-body payment-grid">
+                    <span>[ ] Manuel</span>
+                    <span class="amount">NT$ 0</span>
+
+                    <span>[ ] Gaby</span>
+                    <span class="amount">NT$ 0</span>
+                </div>
+            </div>
+
+            <div class="tui-panel">
+                <div class="panel-title">TOTAL - JULY</div>
+
+                <div class="panel-body payment-grid">
+                    <span>[ ] Manuel</span>
+                    <span class="amount">NT$ 28,000</span>
+
+                    <span>[ ] Gaby</span>
+                    <span class="amount">NT$ 28,000</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
